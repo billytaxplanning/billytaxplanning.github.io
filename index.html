@@ -114,7 +114,10 @@
 /* =====================================================================
    EDIT THIS SECTION.  Everything below "END OF EDITABLE SECTION" is engine.
    ---------------------------------------------------------------------
-   PRICES BELOW ARE SAMPLE PLACEHOLDERS - replace with your real prices.
+   NO PRICES for now (Billy, Dec 2026). When prices go back on, show what the
+   customer actually pays: tax and environmental fee included.
+   Optional on any slide: from:'2026-12-01', until:'2026-12-26' = only show
+   between those dates (both days included).
    Delete a slide by removing its {...} block. Reorder by moving blocks.
    "seconds" = how long the slide stays up.
    theme: navy | teal | plum | rust | cream
@@ -122,11 +125,29 @@
 
 const SETTINGS = {
   showClock: false,          // true = small clock top-right
-  reloadEveryMinutes: 360,   // re-reads this file so edits show up without touching the TV
+  reloadEveryMinutes: 5,     // re-reads this file, at the end of a full loop, so edits show up without touching the TV
   defaultSeconds: 12,
 };
 
 const SLIDES = [
+
+  /* ---------- HOLIDAY HOURS (drop off by themselves after the "until" date) ---------- */
+  { type:'bullets', theme:'rust', seconds:14, until:'2026-12-26',
+    kicker:'Christmas week',
+    h1:'Open normal hours through Wednesday, December 23rd.',
+    bullets:[
+      'Christmas Eve, Thursday the 24th: open 7 AM – 5 PM',
+      'Closed Friday & Saturday, December 25th – 26th',
+      'Open again Monday, December 28th'
+    ] },
+
+  { type:'bullets', theme:'navy', seconds:13, until:'2027-01-01',
+    kicker:'New Year’s week',
+    h1:'Open normal hours through Thursday, December 31st.',
+    bullets:[
+      'Closed Friday, January 1st',
+      'Open again Saturday, January 2nd'
+    ] },
 
   /* ---------- WASH & FOLD: the "save time" ads ---------- */
   { type:'hero', theme:'navy', seconds:12,
@@ -171,28 +192,6 @@ const SLIDES = [
       ['\u{1F454}','Uniforms & Work Wear']
     ] },
 
-  /* ---------- PRICES (SAMPLE - EDIT) ---------- */
-  { type:'prices', theme:'cream', seconds:16,
-    kicker:'Everyday prices',
-    h1:'Dry Cleaning',
-    rows:[
-      ['Pants / Slacks','$7.95'], ['Blouse / Shirt','$7.95'],
-      ['Jacket / Blazer','$9.95'], ['2-Piece Suit','$17.90'],
-      ['Dress','$12.95'], ['Sweater','$7.95'],
-      ['Skirt','$7.95'], ['Coat','$14.95']
-    ],
-    fine:'Prices shown are for standard garments. Specialty fabrics, trim, and pleats quoted at the counter.' },
-
-  { type:'prices', theme:'teal', seconds:14,
-    kicker:'Everyday prices',
-    h1:'Laundry & Wash & Fold',
-    rows:[
-      ['Laundered Shirt (hanger)','$3.25'], ['Laundered Shirt (boxed)','$3.75'],
-      ['Wash & Fold, per lb','$2.00'], ['Wash & Fold minimum','10 lb'],
-      ['Comforter (any size)','$29.95'], ['Blanket','$19.95']
-    ],
-    fine:'Wash & Fold is weighed at drop-off. Ask us about starch and hanger vs. fold on shirts.' },
-
   /* ---------- SEASONAL / SPECIALTY ---------- */
   { type:'bullets', theme:'rust', seconds:13,
     kicker:'Bedding season',
@@ -215,7 +214,7 @@ const SLIDES = [
     bullets:[
       'Heat-pressed numbers and layered twill can lift or crack in normal cleaning',
       'Every jersey is hand-cleaned, pressed flat on low heat, and inspected twice',
-      '$20 per jersey, and we stand behind the work'
+      'We stand behind the work'
     ] },
 
   { type:'bullets', theme:'plum', seconds:13,
@@ -273,7 +272,10 @@ const render = {
 
 const stage = document.getElementById('stage');
 const bar = document.getElementById('bar');
-const els = SLIDES.map(s => {
+const now = new Date();
+const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+const LIVE = SLIDES.filter(s => (!s.from || today >= s.from) && (!s.until || today <= s.until));
+const els = LIVE.map(s => {
   const d = document.createElement('section');
   d.className = `slide t-${s.theme||'navy'}`;
   d.innerHTML = (render[s.type]||render.hero)(s);
@@ -285,10 +287,20 @@ let i = -1, timer = null, paused = false, start = 0, dur = 0;
 function show(n){
   i = (n + els.length) % els.length;
   els.forEach((e,k)=>e.classList.toggle('on', k===i));
-  dur = (SLIDES[i].seconds || SETTINGS.defaultSeconds) * 1000;
+  dur = (LIVE[i].seconds || SETTINGS.defaultSeconds) * 1000;
   start = performance.now();
   clearTimeout(timer);
-  if(!paused) timer = setTimeout(()=>show(i+1), dur);
+  if(!paused) timer = setTimeout(next, dur);
+}
+/* after the last slide, pick up edits if the page is old enough; never reload into an error page */
+const loadedAt = Date.now();
+function next(){
+  const due = SETTINGS.reloadEveryMinutes>0 && Date.now()-loadedAt > SETTINGS.reloadEveryMinutes*60000;
+  if(i===els.length-1 && due){
+    if(location.protocol==='file:'){ location.reload(); return; }
+    fetch(location.href,{cache:'no-store'}).then(r=>{ if(r.ok) location.reload(); }).catch(()=>{});
+  }
+  show(i+1);
 }
 function tick(t){
   if(!paused){ bar.style.width = Math.min(100,(t-start)/dur*100)+'%'; }
@@ -319,9 +331,6 @@ if(SETTINGS.showClock){
 /* keep the screen awake where the browser allows it */
 async function wake(){ try{ if('wakeLock' in navigator){ await navigator.wakeLock.request('screen'); } }catch(e){} }
 wake(); document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') wake(); });
-
-/* pick up edits automatically */
-if(SETTINGS.reloadEveryMinutes>0) setTimeout(()=>location.reload(), SETTINGS.reloadEveryMinutes*60000);
 </script>
 </body>
 </html>

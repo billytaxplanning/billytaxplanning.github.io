@@ -121,6 +121,8 @@
    between those dates (both days included).
    Delete a slide by removing its {...} block. Reorder by moving blocks.
    "seconds" = how long the slide stays up (20 seconds each, Billy, Dec 28 2026).
+   tip:true marks a quick tip. One tip rests each week (see tipsOffPerWeek below),
+   so the loop changes a little every Monday without anyone touching it.
    theme: navy | teal | plum | royal (royal blue) | rust | cream
    ===================================================================== */
 
@@ -128,6 +130,7 @@ const SETTINGS = {
   showClock: false,          // true = small clock top-right
   reloadEveryMinutes: 5,     // re-reads this file, at the end of a full loop, so edits show up without touching the TV
   defaultSeconds: 12,
+  tipsOffPerWeek: 1,         // each Monday a different "tip:true" slide rests for the week, in the order they appear; 0 = show every tip
 };
 
 const SLIDES = [
@@ -159,6 +162,7 @@ const SLIDES = [
 
   /* ---------- SERVICES: the overview, then ONE slide per service (Billy, Dec 27 2026: equal space, less wash & fold) ----------
      A QUICK TIP sits between each pair of service slides (Billy, Dec 27 2026: all the tips on, spaced out).
+     One tip is off each week, in turn (Billy, Dec 28 2026).
      Tips are cream, except the two beside the cream wedding gown slide. ---------- */
   { type:'grid', theme:'teal', seconds:20,
     kicker:'What we do',
@@ -174,7 +178,7 @@ const SLIDES = [
       ['\u{1F3C8}','Sports Jerseys']
     ] },
 
-  { type:'bullets', theme:'cream', seconds:20,
+  { type:'bullets', theme:'cream', seconds:20, tip:true,
     kicker:'Quick tip',
     h1:'Spilled something? Don’t rub it.',
     bullets:[
@@ -189,7 +193,7 @@ const SLIDES = [
     sub:'Suits, dresses, coats, and the pieces you don’t trust to the washer. Cleaned, pressed, and ready on the hanger.',
     tag:'Point out any spots when you drop off' },
 
-  { type:'bullets', theme:'cream', seconds:20,
+  { type:'bullets', theme:'cream', seconds:20, tip:true,
     kicker:'Quick tip',
     h1:'Clear spills count too.',
     bullets:[
@@ -204,7 +208,7 @@ const SLIDES = [
     sub:'Laundered, pressed, and finished by hand where it counts. Light or heavy starch — your call.',
     tag:'Hanger or folded & boxed' },
 
-  { type:'bullets', theme:'cream', seconds:20,
+  { type:'bullets', theme:'cream', seconds:20, tip:true,
     kicker:'Quick tip',
     h1:'Let deodorant and perfume dry before you dress.',
     bullets:[
@@ -222,7 +226,7 @@ const SLIDES = [
       ['Pick it up','Bagged and ready to put straight into the closet.']
     ] },
 
-  { type:'bullets', theme:'cream', seconds:20,
+  { type:'bullets', theme:'cream', seconds:20, tip:true,
     kicker:'Quick tip',
     h1:'Check your pockets before you drop off.',
     bullets:[
@@ -240,7 +244,7 @@ const SLIDES = [
       'Bring it in and we’ll pin it with you'
     ] },
 
-  { type:'bullets', theme:'cream', seconds:20,
+  { type:'bullets', theme:'cream', seconds:20, tip:true,
     kicker:'Quick tip',
     h1:'Blood on fabric? Cold water, never hot.',
     bullets:[
@@ -258,7 +262,7 @@ const SLIDES = [
       'Back to you fresh, fluffed, and bagged for storage'
     ] },
 
-  { type:'bullets', theme:'teal', seconds:20,
+  { type:'bullets', theme:'teal', seconds:20, tip:true,
     kicker:'Quick tip',
     h1:'Storing it for a while? Take off the plastic.',
     bullets:[
@@ -273,7 +277,7 @@ const SLIDES = [
     sub:'We clean your wedding gown, then heirloom it so it keeps for the years ahead.',
     tag:'Ask about heirlooming at the counter' },
 
-  { type:'bullets', theme:'plum', seconds:20,
+  { type:'bullets', theme:'plum', seconds:20, tip:true,
     kicker:'Quick tip',
     h1:'Grease or oil? Skip the water.',
     bullets:[
@@ -291,7 +295,7 @@ const SLIDES = [
       'We stand behind the work'
     ] },
 
-  { type:'bullets', theme:'cream', seconds:20,
+  { type:'bullets', theme:'cream', seconds:20, tip:true,
     kicker:'Quick tip',
     h1:'Stain still there? Keep it away from heat.',
     bullets:[
@@ -368,7 +372,16 @@ const stage = document.getElementById('stage');
 const bar = document.getElementById('bar');
 const now = new Date();
 const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
-const LIVE = SLIDES.filter(s => (!s.from || today >= s.from) && (!s.until || today <= s.until));
+const DATED = SLIDES.filter(s => (!s.from || today >= s.from) && (!s.until || today <= s.until));
+/* weekly tip rotation: weeks start Monday, counted from Monday Dec 28 2026 */
+const TIPS = DATED.filter(s => s.tip);
+const offN = Math.max(0, SETTINGS.tipsOffPerWeek|0);
+const week = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 28)) / 6048e5);
+const RESTING = [];
+if(offN > 0 && TIPS.length > offN){
+  for(let k=0; k<offN; k++) RESTING.push(TIPS[(((week*offN + k) % TIPS.length) + TIPS.length) % TIPS.length]);
+}
+const LIVE = DATED.filter(s => !RESTING.includes(s));
 const els = LIVE.map(s => {
   const d = document.createElement('section');
   d.className = `slide t-${s.theme||'navy'}`;

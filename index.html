@@ -119,20 +119,20 @@
    Optional on any slide: from:'2026-12-01', until:'2026-12-26' = only show
    between those dates (both days included).
    Delete a slide by removing its {...} block. Reorder by moving blocks.
-   "seconds" = how long the slide stays up (165 = 2 minutes 45 seconds, Billy, Dec 28 2026).
+   "seconds" = how long the slide stays up (20 seconds each, Billy, Dec 28 2026).
    theme: navy | teal | plum | rust | cream
    ===================================================================== */
 
 const SETTINGS = {
   showClock: false,          // true = small clock top-right
-  reloadEveryMinutes: 5,     // re-reads this file, at the end of a full loop, so edits show up without touching the TV (at 2:45 a slide a loop is about 50 minutes)
+  reloadEveryMinutes: 5,     // re-reads this file, at the end of a full loop, so edits show up without touching the TV
   defaultSeconds: 12,
 };
 
 const SLIDES = [
 
   /* ---------- HOLIDAY HOURS (drop off by themselves after the "until" date) ---------- */
-  { type:'bullets', theme:'rust', seconds:165, until:'2026-12-26',
+  { type:'bullets', theme:'rust', seconds:20, until:'2026-12-26',
     kicker:'Christmas week',
     h1:'Open normal hours through Wednesday, December 23rd.',
     bullets:[
@@ -141,7 +141,7 @@ const SLIDES = [
       'Open again Monday, December 28th'
     ] },
 
-  { type:'bullets', theme:'navy', seconds:165, until:'2027-01-01',
+  { type:'bullets', theme:'navy', seconds:20, until:'2027-01-01',
     kicker:'New Year’s week',
     h1:'Open normal hours through Thursday, December 31st.',
     bullets:[
@@ -152,7 +152,7 @@ const SLIDES = [
   /* ---------- SERVICES: the overview, then ONE slide per service (Billy, Dec 27 2026: equal space, less wash & fold) ----------
      A QUICK TIP sits between each pair of service slides (Billy, Dec 27 2026: all the tips on, spaced out).
      Tips are cream, except the two beside the cream wedding gown slide. ---------- */
-  { type:'grid', theme:'teal', seconds:165,
+  { type:'grid', theme:'teal', seconds:20,
     kicker:'What we do',
     h1:'One stop for everything you wear and sleep on.',
     cells:[
@@ -166,7 +166,7 @@ const SLIDES = [
       ['\u{1F3C8}','Sports Jerseys']
     ] },
 
-  { type:'bullets', theme:'cream', seconds:165,
+  { type:'bullets', theme:'cream', seconds:20,
     kicker:'Quick tip',
     h1:'Spilled something? Don’t rub it.',
     bullets:[
@@ -175,13 +175,13 @@ const SLIDES = [
       'Bring it in soon and tell us what it is. We’ll take it from there.'
     ] },
 
-  { type:'hero', theme:'rust', seconds:165,
+  { type:'hero', theme:'rust', seconds:20,
     kicker:'Dry cleaning',
     h1:'For the clothes that say “dry clean only.”',
     sub:'Suits, dresses, coats, and the pieces you don’t trust to the washer. Cleaned, pressed, and ready on the hanger.',
     tag:'Point out any spots when you drop off' },
 
-  { type:'bullets', theme:'cream', seconds:165,
+  { type:'bullets', theme:'cream', seconds:20,
     kicker:'Quick tip',
     h1:'Clear spills count too.',
     bullets:[
@@ -190,13 +190,13 @@ const SLIDES = [
       'Tell us where it landed, even if you can’t see it'
     ] },
 
-  { type:'hero', theme:'navy', seconds:165,
+  { type:'hero', theme:'navy', seconds:20,
     kicker:'Shirts',
     h1:'Crisp shirts, every single week.',
     sub:'Laundered, pressed, and finished by hand where it counts. Light or heavy starch — your call.',
     tag:'Hanger or folded & boxed' },
 
-  { type:'bullets', theme:'cream', seconds:165,
+  { type:'bullets', theme:'cream', seconds:20,
     kicker:'Quick tip',
     h1:'Let deodorant and perfume dry before you dress.',
     bullets:[
@@ -205,7 +205,7 @@ const SLIDES = [
       'A minute of drying saves the shirt'
     ] },
 
-  { type:'steps', theme:'teal', seconds:165,
+  { type:'steps', theme:'teal', seconds:20,
     kicker:'Wash & Fold — how it works',
     h1:'Three steps. Zero laundry days.',
     steps:[
@@ -214,7 +214,7 @@ const SLIDES = [
       ['Pick it up','Bagged and ready to put straight into the closet.']
     ] },
 
-  { type:'bullets', theme:'cream', seconds:165,
+  { type:'bullets', theme:'cream', seconds:20,
     kicker:'Quick tip',
     h1:'Check your pockets before you drop off.',
     bullets:[
@@ -223,7 +223,7 @@ const SLIDES = [
       'A ten-second check saves the clothes'
     ] },
 
-  { type:'bullets', theme:'plum', seconds:165,
+  { type:'bullets', theme:'plum', seconds:20,
     kicker:'Alterations',
     h1:'Make it fit. Make it last.',
     bullets:[
@@ -232,7 +232,7 @@ const SLIDES = [
       'Bring it in and we’ll pin it with you'
     ] },
 
-  { type:'bullets', theme:'cream', seconds:165,
+  { type:'bullets', theme:'cream', seconds:20,
     kicker:'Quick tip',
     h1:'Blood on fabric? Cold water, never hot.',
     bullets:[
@@ -241,7 +241,7 @@ const SLIDES = [
       'Then bring it in and tell us what it is'
     ] },
 
-  { type:'bullets', theme:'rust', seconds:165,
+  { type:'bullets', theme:'rust', seconds:20,
     kicker:'Comforters & bedding',
     h1:'Cold nights are here. Is the comforter ready?',
     bullets:[
@@ -250,7 +250,7 @@ const SLIDES = [
       'Back to you fresh, fluffed, and bagged for storage'
     ] },
 
-  { type:'bullets', theme:'teal', seconds:165,
+  { type:'bullets', theme:'teal', seconds:20,
     kicker:'Quick tip',
     h1:'Storing it for a while? Take off the plastic.',
     bullets:[
@@ -259,13 +259,13 @@ const SLIDES = [
       'Use a cloth garment bag for long storage'
     ] },
 
-  { type:'hero', theme:'cream', seconds:165,
+  { type:'hero', theme:'cream', seconds:20,
     kicker:'Wedding gowns & heirlooming',
     h1:'The dress deserves more than a closet.',
     sub:'We clean your wedding gown, then heirloom it so it keeps for the years ahead.',
     tag:'Ask about heirlooming at the counter' },
 
-  { type:'bullets', theme:'plum', seconds:165,
+  { type:'bullets', theme:'plum', seconds:20,
     kicker:'Quick tip',
     h1:'Grease or oil? Skip the water.',
     bullets:[
@@ -274,7 +274,7 @@ const SLIDES = [
       'Bring it in and tell us what it was'
     ] },
 
-  { type:'bullets', theme:'navy', seconds:165,
+  { type:'bullets', theme:'navy', seconds:20,
     kicker:'Sports jerseys',
     h1:'Jerseys are specialty items. We treat them that way.',
     bullets:[
@@ -283,7 +283,7 @@ const SLIDES = [
       'We stand behind the work'
     ] },
 
-  { type:'bullets', theme:'cream', seconds:165,
+  { type:'bullets', theme:'cream', seconds:20,
     kicker:'Quick tip',
     h1:'Stain still there? Keep it away from heat.',
     bullets:[
@@ -293,26 +293,26 @@ const SLIDES = [
     ] },
 
   /* ---------- PARKED wash & fold ads (off the screen; move one back above to use it) ----------
-  { type:'hero', theme:'navy', seconds:165,
+  { type:'hero', theme:'navy', seconds:20,
     kicker:'Wash & Fold',
     h1:'Your weekend is worth more than a laundry pile.',
     sub:'Drop it off dirty. Pick it up washed, dried, folded, and ready for the drawer.',
     tag:'Ask about Wash & Fold at the counter' },
 
-  { type:'bignum', theme:'cream', seconds:165,
+  { type:'bignum', theme:'cream', seconds:20,
     kicker:'Wash & Fold',
     big:'5 hrs',
     h1:'That’s a week of laundry for an average family.',
     sub:'Sorting, washing, drying, folding, and the pile you never get to. Hand it to us and take the hours back.' },
 
-  { type:'hero', theme:'plum', seconds:165,
+  { type:'hero', theme:'plum', seconds:20,
     kicker:'Wash & Fold',
     h1:'Finish the laundry without starting it.',
     sub:'Busy week? Big family? Dorm room? Bring us the everyday clothes, towels, and sheets. We charge by the pound.',
     tag:'Drop off before noon, most orders ready next day' },
   ---------- end parked ---------- */
 
-  { type:'hero', theme:'teal', seconds:165,
+  { type:'hero', theme:'teal', seconds:20,
     kicker:'Thank you',
     h1:'Thanks for trusting us with your clothes.',
     sub:'Questions about anything you see here? Just ask at the counter.' },

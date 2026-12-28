@@ -9,7 +9,7 @@
   :root{
     --navy:#0f2140; --navy2:#1b355f;
     --teal:#0d6b6b; --teal2:#12908a;
-    --plum:#4a1d5e; --plum2:#6d2c86;
+    --royal:#1f3fa8; --royal2:#4169e1;
     --rust:#8a3b12; --rust2:#b8551e;
     --cream:#f6efe3; --ink:#1c1a17;
     --gold:#f3b53f; --white:#ffffff;
@@ -29,7 +29,7 @@
   /* themes */
   .t-navy{background:radial-gradient(120% 120% at 20% 10%,var(--navy2),var(--navy))}
   .t-teal{background:radial-gradient(120% 120% at 80% 0%,var(--teal2),var(--teal))}
-  .t-plum{background:radial-gradient(120% 120% at 10% 90%,var(--plum2),var(--plum))}
+  .t-royal{background:radial-gradient(120% 120% at 10% 90%,var(--royal2),var(--royal))}
   .t-rust{background:radial-gradient(120% 120% at 90% 90%,var(--rust2),var(--rust))}
   .t-cream{background:var(--cream);color:var(--ink)}
   .t-cream .kicker{color:var(--rust2)}
@@ -120,7 +120,7 @@
    between those dates (both days included).
    Delete a slide by removing its {...} block. Reorder by moving blocks.
    "seconds" = how long the slide stays up (20 seconds each, Billy, Dec 28 2026).
-   theme: navy | teal | plum | rust | cream
+   theme: navy | teal | royal | rust | cream
    ===================================================================== */
 
 const SETTINGS = {
@@ -133,7 +133,7 @@ const SLIDES = [
 
   /* ---------- WELCOME: always the first slide (Billy, Dec 28 2026). The page starts here every time it
      reloads, so keep it a light slide with nothing a customer needs to read. Names the store: this TV is at Royal. ---------- */
-  { type:'hero', theme:'plum', seconds:20,
+  { type:'hero', theme:'royal', seconds:20,
     kicker:'Welcome',
     h1:'Royal Cleaners',
     sub:'Thanks for coming in. Here’s a look at what we can do for you.' },
@@ -230,7 +230,7 @@ const SLIDES = [
       'A ten-second check saves the clothes'
     ] },
 
-  { type:'bullets', theme:'plum', seconds:20,
+  { type:'bullets', theme:'royal', seconds:20,
     kicker:'Alterations',
     h1:'Make it fit. Make it last.',
     bullets:[
@@ -272,7 +272,7 @@ const SLIDES = [
     sub:'We clean your wedding gown, then heirloom it so it keeps for the years ahead.',
     tag:'Ask about heirlooming at the counter' },
 
-  { type:'bullets', theme:'plum', seconds:20,
+  { type:'bullets', theme:'royal', seconds:20,
     kicker:'Quick tip',
     h1:'Grease or oil? Skip the water.',
     bullets:[
@@ -322,7 +322,7 @@ const SLIDES = [
     h1:'That’s a week of laundry for an average family.',
     sub:'Sorting, washing, drying, folding, and the pile you never get to. Hand it to us and take the hours back.' },
 
-  { type:'hero', theme:'plum', seconds:20,
+  { type:'hero', theme:'royal', seconds:20,
     kicker:'Wash & Fold',
     h1:'Finish the laundry without starting it.',
     sub:'Busy week? Big family? Dorm room? Bring us the everyday clothes, towels, and sheets. We charge by the pound.',

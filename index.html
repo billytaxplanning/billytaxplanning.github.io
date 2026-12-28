@@ -98,7 +98,7 @@
 
   #bar{position:fixed;left:0;bottom:0;height:.6vh;background:var(--gold);width:0;z-index:9}
   #clock{position:fixed;right:2vw;top:2.2vh;font-size:1.8vw;font-weight:600;opacity:.7;z-index:9;display:none}
-  #hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;background:rgba(0,0,0,.75);
+  #hint{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:20;background:rgba(0,0,0,.75);
     padding:3vh 4vw;border-radius:1.5vw;font-size:2vw;text-align:center;line-height:1.5}
   #hint.gone{display:none}
 </style>
@@ -130,6 +130,13 @@ const SETTINGS = {
 };
 
 const SLIDES = [
+
+  /* ---------- WELCOME: always the first slide (Billy, Dec 28 2026). The page starts here every time it
+     reloads, so keep it a light slide with nothing a customer needs to read. Names the store: this TV is at Royal. ---------- */
+  { type:'hero', theme:'plum', seconds:20,
+    kicker:'Welcome',
+    h1:'Royal Cleaners',
+    sub:'Thanks for coming in. Here’s a look at what we can do for you.' },
 
   /* ---------- HOLIDAY HOURS (drop off by themselves after the "until" date) ---------- */
   { type:'bullets', theme:'rust', seconds:20, until:'2026-12-26',
@@ -378,13 +385,18 @@ function show(n){
   clearTimeout(timer);
   if(!paused) timer = setTimeout(next, dur);
 }
-/* after the last slide, pick up edits if the page is old enough; never reload into an error page */
+/* after the last slide, pick up edits if the page is old enough; never reload into an error page.
+   On the website the page only reloads when the published file is different or the date has changed
+   (a reload drops a browser out of full screen). A saved copy (file:) cannot compare, so it reloads each loop. */
 const loadedAt = Date.now();
+const sig = d => ['style','script'].map(q => (d.querySelector(q)||{}).textContent||'').join('\u0000');
+function changed(text){ try{ return sig(new DOMParser().parseFromString(text,'text/html')) !== sig(document); }catch(e){ return true; } }
+function dayNow(){ const d=new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-'); }
 function next(){
   const due = SETTINGS.reloadEveryMinutes>0 && Date.now()-loadedAt > SETTINGS.reloadEveryMinutes*60000;
   if(i===els.length-1 && due){
     if(location.protocol==='file:'){ location.reload(); return; }
-    fetch(location.href,{cache:'no-store'}).then(r=>{ if(r.ok) location.reload(); }).catch(()=>{});
+    fetch(location.href,{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{ if(t && (dayNow()!==today || changed(t))) location.reload(); }).catch(()=>{});
   }
   show(i+1);
 }
@@ -397,6 +409,9 @@ show(0); tick(0);
 /* controls */
 function fullscreen(){ const el=document.documentElement; (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el); }
 function hideHint(){ document.getElementById('hint').classList.add('gone'); }
+/* already full screen (the TV's kiosk browser): there is nothing to prompt for, so never show the hint */
+function isFull(){ return !!document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches || (innerWidth >= screen.width-1 && innerHeight >= screen.height-1); }
+if(isFull()) hideHint(); else setTimeout(()=>{ if(isFull()) hideHint(); }, 700);
 document.addEventListener('click', ()=>{ fullscreen(); hideHint(); });
 document.addEventListener('keydown', e=>{
   hideHint();

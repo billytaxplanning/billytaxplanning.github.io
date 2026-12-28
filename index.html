@@ -149,7 +149,76 @@ const SLIDES = [
       'Open again Saturday, January 2nd'
     ] },
 
-  /* ---------- WASH & FOLD: the "save time" ads ---------- */
+  /* ---------- SERVICES: the overview, then ONE slide per service (Billy, Dec 27 2026: equal space, less wash & fold) ---------- */
+  { type:'grid', theme:'teal', seconds:14,
+    kicker:'What we do',
+    h1:'One stop for everything you wear and sleep on.',
+    cells:[
+      ['\u{1F9E5}','Dry Cleaning'],
+      ['\u{1F455}','Laundered & Pressed Shirts'],
+      ['\u{1F9FA}','Wash & Fold'],
+      ['✂️','Alterations & Repairs'],
+      ['\u{1F6CF}','Comforters & Bedding'],
+      ['\u{1F470}','Wedding Gowns'],
+      ['\u{1F380}','Heirlooming'],
+      ['\u{1F3C8}','Sports Jerseys']
+    ] },
+
+  { type:'hero', theme:'rust', seconds:12,
+    kicker:'Dry cleaning',
+    h1:'For the clothes that say “dry clean only.”',
+    sub:'Suits, dresses, coats, and the pieces you don’t trust to the washer. Cleaned, pressed, and ready on the hanger.',
+    tag:'Point out any spots when you drop off' },
+
+  { type:'hero', theme:'navy', seconds:12,
+    kicker:'Shirts',
+    h1:'Crisp shirts, every single week.',
+    sub:'Laundered, pressed, and finished by hand where it counts. Light or heavy starch — your call.',
+    tag:'Hanger or folded & boxed' },
+
+  { type:'steps', theme:'teal', seconds:14,
+    kicker:'Wash & Fold — how it works',
+    h1:'Three steps. Zero laundry days.',
+    steps:[
+      ['Drop it off','Bring it in a bag or basket. No sorting needed — we do that.'],
+      ['We do the work','Washed, dried, and folded neatly by people who fold for a living.'],
+      ['Pick it up','Bagged and ready to put straight into the closet.']
+    ] },
+
+  { type:'bullets', theme:'plum', seconds:13,
+    kicker:'Alterations',
+    h1:'Make it fit. Make it last.',
+    bullets:[
+      'Hems, waists, sleeves, and zippers',
+      'Buttons and small repairs while we clean',
+      'Bring it in and we’ll pin it with you'
+    ] },
+
+  { type:'bullets', theme:'rust', seconds:13,
+    kicker:'Comforters & bedding',
+    h1:'Cooler nights are coming. Is the comforter ready?',
+    bullets:[
+      'Comforters, duvets, quilts, and blankets — any size',
+      'Cleaned in machines big enough to do it right',
+      'Back to you fresh, fluffed, and bagged for storage'
+    ] },
+
+  { type:'hero', theme:'cream', seconds:13,
+    kicker:'Wedding gowns & heirlooming',
+    h1:'The dress deserves more than a closet.',
+    sub:'We clean your wedding gown, then heirloom it so it keeps for the years ahead.',
+    tag:'Ask about heirlooming at the counter' },
+
+  { type:'bullets', theme:'navy', seconds:13,
+    kicker:'Sports jerseys',
+    h1:'Jerseys are specialty items. We treat them that way.',
+    bullets:[
+      'Heat-pressed numbers and layered twill can lift or crack in normal cleaning',
+      'Every jersey is hand-cleaned, pressed flat on low heat, and inspected twice',
+      'We stand behind the work'
+    ] },
+
+  /* ---------- PARKED wash & fold ads (off the screen; move one back above to use it) ----------
   { type:'hero', theme:'navy', seconds:12,
     kicker:'Wash & Fold',
     h1:'Your weekend is worth more than a laundry pile.',
@@ -162,69 +231,12 @@ const SLIDES = [
     h1:'That’s a week of laundry for an average family.',
     sub:'Sorting, washing, drying, folding, and the pile you never get to. Hand it to us and take the hours back.' },
 
-  { type:'steps', theme:'teal', seconds:14,
-    kicker:'Wash & Fold — how it works',
-    h1:'Three steps. Zero laundry days.',
-    steps:[
-      ['Drop it off','Bring it in a bag or basket. No sorting needed — we do that.'],
-      ['We do the work','Washed, dried, and folded neatly by people who fold for a living.'],
-      ['Pick it up','Bagged and ready to put straight into the closet.']
-    ] },
-
   { type:'hero', theme:'plum', seconds:12,
     kicker:'Wash & Fold',
     h1:'Finish the laundry without starting it.',
     sub:'Busy week? Big family? Dorm room? Bring us the everyday clothes, towels, and sheets. We charge by the pound.',
     tag:'Drop off before noon, most orders ready next day' },
-
-  /* ---------- SERVICES ---------- */
-  { type:'grid', theme:'navy', seconds:14,
-    kicker:'What we do',
-    h1:'One stop for everything you wear and sleep on.',
-    cells:[
-      ['\u{1F9E5}','Dry Cleaning'],
-      ['\u{1F455}','Laundered & Pressed Shirts'],
-      ['\u{1F9FA}','Wash & Fold'],
-      ['✂️','Alterations & Repairs'],
-      ['\u{1F6CF}','Comforters & Bedding'],
-      ['\u{1F470}','Wedding Gowns'],
-      ['\u{1F9E4}','Leather & Suede'],
-      ['\u{1F454}','Uniforms & Work Wear']
-    ] },
-
-  /* ---------- SEASONAL / SPECIALTY ---------- */
-  { type:'bullets', theme:'rust', seconds:13,
-    kicker:'Bedding season',
-    h1:'Cooler nights are coming. Is the comforter ready?',
-    bullets:[
-      'Comforters, duvets, quilts, and blankets — any size',
-      'Cleaned in machines big enough to do it right',
-      'Back to you fresh, fluffed, and bagged for storage'
-    ] },
-
-  { type:'hero', theme:'navy', seconds:12,
-    kicker:'Shirts',
-    h1:'Crisp shirts, every single week.',
-    sub:'Laundered, pressed, and finished by hand where it counts. Light, medium, or heavy starch — your call.',
-    tag:'Hanger or folded & boxed' },
-
-  { type:'bullets', theme:'navy', seconds:13,
-    kicker:'Sports jerseys',
-    h1:'Jerseys are specialty items. We treat them that way.',
-    bullets:[
-      'Heat-pressed numbers and layered twill can lift or crack in normal cleaning',
-      'Every jersey is hand-cleaned, pressed flat on low heat, and inspected twice',
-      'We stand behind the work'
-    ] },
-
-  { type:'bullets', theme:'plum', seconds:13,
-    kicker:'Alterations',
-    h1:'Make it fit. Make it last.',
-    bullets:[
-      'Hems, waists, sleeves, and zippers',
-      'Buttons and small repairs while we clean',
-      'Bring it in and we’ll pin it with you'
-    ] },
+  ---------- end parked ---------- */
 
   /* ---------- HELPFUL TIP (keeps people watching) ---------- */
   { type:'bullets', theme:'cream', seconds:13,
